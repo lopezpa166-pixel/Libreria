@@ -1,0 +1,6 @@
+@model Libro
+@{ ViewData["Title"] = "Nuevo libro"; }
+<h2>Nuevo libro</h2>
+<form asp-action="Create" method="post">
+    <partial name="_Form" />
+</form>

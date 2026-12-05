@@ -1,0 +1,13 @@
+PROYECTO LIBRERIA (ASP.NET Core MVC + PostgreSQL, .NET 10)
+
+1. Abre appsettings.json y cambia TU_PASSWORD por la contrasena de PostgreSQL.
+2. Abre una terminal en esta carpeta y ejecuta:  dotnet run
+3. Abre http://localhost:5080
+   - /Libros            CRUD de libros
+   - /Autores           CRUD de autores
+   - /Categorias        CRUD de categorias
+   - /promociones-del-mes   ruta amigable (SEO)
+   - /sitemap.xml       sitemap dinamico
+4. En la consola veras lineas [RENDIMIENTO] con los milisegundos de cada peticion.
+
+La base de datos libreria_db y las tablas se crean solas la primera vez.

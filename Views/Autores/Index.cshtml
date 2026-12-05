@@ -1,0 +1,21 @@
+@model List<Autor>
+@{ ViewData["Title"] = "Autores"; }
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Autores</h2>
+    <a class="btn btn-primary" asp-action="Create">Nuevo</a>
+</div>
+<table class="table table-striped">
+    <thead><tr><th>Nombre</th><th>Nacionalidad</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Nombre</td><td>@item.Nacionalidad</td>
+            <td class="text-end">
+                <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@item.Id">Editar</a>
+                <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@item.Id">Eliminar</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
