@@ -1,5 +1,4 @@
 using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Libreria.Models;
 
@@ -15,7 +14,6 @@ public class Libro
     public string? Isbn { get; set; }
 
     [Range(0.01, 100000, ErrorMessage = "El precio debe ser mayor a 0")]
-    [Column(TypeName = "numeric(10,2)")]
     public decimal Precio { get; set; }
 
     [Range(0, 100000)]
@@ -31,4 +29,8 @@ public class Libro
     [Display(Name = "Categoría")]
     public int CategoriaId { get; set; }
     public Categoria? Categoria { get; set; }
+
+    [Display(Name = "Editorial")]
+    public int? EditorialId { get; set; }     // opcional, para no romper el formulario actual
+    public Editorial? Editorial { get; set; }
 }
