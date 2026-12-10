@@ -1,36 +1,39 @@
-using Libreria.Data;
+using Libreria.Interfaces;
 using Libreria.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
 
 namespace Libreria.Controllers;
 
 public class LibrosController : Controller
 {
-    private readonly AppDbContext _db;
-    public LibrosController(AppDbContext db) => _db = db;
+    private readonly ILibroRepository _libros;
+    private readonly IRepository<Autor> _autores;
+    private readonly IRepository<Categoria> _categorias;
+
+    public LibrosController(ILibroRepository libros, IRepository<Autor> autores, IRepository<Categoria> categorias)
+    {
+        _libros = libros;
+        _autores = autores;
+        _categorias = categorias;
+    }
 
     private async Task CargarListas(int? autorId = null, int? categoriaId = null)
     {
-        ViewBag.Autores = new SelectList(await _db.Autores.OrderBy(a => a.Nombre).ToListAsync(), "Id", "Nombre", autorId);
-        ViewBag.Categorias = new SelectList(await _db.Categorias.OrderBy(c => c.Nombre).ToListAsync(), "Id", "Nombre", categoriaId);
+        ViewBag.Autores = new SelectList((await _autores.GetAllAsync()).OrderBy(a => a.Nombre), "Id", "Nombre", autorId);
+        ViewBag.Categorias = new SelectList((await _categorias.GetAllAsync()).OrderBy(c => c.Nombre), "Id", "Nombre", categoriaId);
     }
 
     public async Task<IActionResult> Index(string? q)
     {
-        var query = _db.Libros.Include(l => l.Autor).Include(l => l.Categoria).AsQueryable();
-        if (!string.IsNullOrWhiteSpace(q))
-            query = query.Where(l => EF.Functions.ILike(l.Titulo, $"%{q}%"));
         ViewBag.Busqueda = q;
-        return View(await query.OrderBy(l => l.Titulo).ToListAsync());
+        return View((await _libros.BuscarAsync(q)).ToList());
     }
 
     public async Task<IActionResult> Details(int? id)
     {
         if (id == null) return NotFound();
-        var libro = await _db.Libros.Include(l => l.Autor).Include(l => l.Categoria)
-            .FirstOrDefaultAsync(l => l.Id == id);
+        var libro = await _libros.GetDetalleAsync(id.Value);
         if (libro == null) return NotFound();
         return View(libro);
     }
@@ -49,15 +52,14 @@ public class LibrosController : Controller
             await CargarListas(libro.AutorId, libro.CategoriaId);
             return View(libro);
         }
-        _db.Add(libro);
-        await _db.SaveChangesAsync();
+        await _libros.AddAsync(libro);
         return RedirectToAction(nameof(Index));
     }
 
     public async Task<IActionResult> Edit(int? id)
     {
         if (id == null) return NotFound();
-        var libro = await _db.Libros.FindAsync(id);
+        var libro = await _libros.GetByIdAsync(id.Value);
         if (libro == null) return NotFound();
         await CargarListas(libro.AutorId, libro.CategoriaId);
         return View(libro);
@@ -72,15 +74,26 @@ public class LibrosController : Controller
             await CargarListas(libro.AutorId, libro.CategoriaId);
             return View(libro);
         }
-        _db.Update(libro);
-        await _db.SaveChangesAsync();
+
+        // Se actualiza el libro existente para no perder la editorial, que este formulario no edita
+        var existente = await _libros.GetByIdAsync(id);
+        if (existente == null) return NotFound();
+        existente.Titulo = libro.Titulo;
+        existente.Isbn = libro.Isbn;
+        existente.Precio = libro.Precio;
+        existente.Stock = libro.Stock;
+        existente.StockMinimo = libro.StockMinimo;
+        existente.AutorId = libro.AutorId;
+        existente.CategoriaId = libro.CategoriaId;
+
+        await _libros.UpdateAsync(existente);
         return RedirectToAction(nameof(Index));
     }
 
     public async Task<IActionResult> Delete(int? id)
     {
         if (id == null) return NotFound();
-        var libro = await _db.Libros.Include(l => l.Autor).FirstOrDefaultAsync(l => l.Id == id);
+        var libro = await _libros.GetDetalleAsync(id.Value);
         if (libro == null) return NotFound();
         return View(libro);
     }
@@ -88,12 +101,9 @@ public class LibrosController : Controller
     [HttpPost, ActionName("Delete"), ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int id)
     {
-        var libro = await _db.Libros.FindAsync(id);
-        if (libro != null)
-        {
-            _db.Libros.Remove(libro);
-            await _db.SaveChangesAsync();
-        }
+        var libro = await _libros.GetByIdAsync(id);
+        if (libro != null && !await _libros.DeleteAsync(libro))
+            TempData["Error"] = "No se puede eliminar: el libro tiene ventas registradas.";
         return RedirectToAction(nameof(Index));
     }
 }
