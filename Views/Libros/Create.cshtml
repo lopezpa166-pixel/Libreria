@@ -1,6 +1,21 @@
 @model Libro
 @{ ViewData["Title"] = "Nuevo libro"; }
-<h2>Nuevo libro</h2>
-<form asp-action="Create" method="post">
-    <partial name="_Form" />
-</form>
+
+<div class="row justify-content-center">
+    <div class="col-12 col-lg-9">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h2 class="h5 mb-0">Registrar libro</h2>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create" method="post">
+                    <partial name="_Form" />
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

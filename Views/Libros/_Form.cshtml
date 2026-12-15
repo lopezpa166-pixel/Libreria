@@ -1,40 +1,55 @@
 @model Libro
-<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
 <input type="hidden" asp-for="Id" />
-<div class="mb-3">
-    <label asp-for="Titulo" class="form-label"></label>
-    <input asp-for="Titulo" class="form-control" />
-    <span asp-validation-for="Titulo" class="text-danger"></span>
-</div>
-<div class="mb-3">
-    <label asp-for="Isbn" class="form-label"></label>
-    <input asp-for="Isbn" class="form-control" />
-</div>
-<div class="row">
-    <div class="col-md-4 mb-3">
+
+<div class="row g-3">
+    <div class="col-12 col-md-8">
+        <label asp-for="Titulo" class="form-label"></label>
+        <input asp-for="Titulo" class="form-control" placeholder="Ej: Cien años de soledad" />
+        <span asp-validation-for="Titulo" class="text-danger"></span>
+    </div>
+    <div class="col-12 col-md-4">
+        <label asp-for="Isbn" class="form-label"></label>
+        <input asp-for="Isbn" class="form-control" placeholder="10 o 13 dígitos" />
+        <span asp-validation-for="Isbn" class="text-danger"></span>
+    </div>
+
+    <div class="col-12 col-sm-4">
         <label asp-for="Precio" class="form-label"></label>
-        <input asp-for="Precio" type="number" step="0.01" class="form-control" />
+        <div class="input-group">
+            <span class="input-group-text">Bs.</span>
+            <input asp-for="Precio" type="number" step="0.01" class="form-control" />
+        </div>
         <span asp-validation-for="Precio" class="text-danger"></span>
     </div>
-    <div class="col-md-4 mb-3">
+    <div class="col-6 col-sm-4">
         <label asp-for="Stock" class="form-label"></label>
-        <input asp-for="Stock" class="form-control" />
+        <input asp-for="Stock" type="number" class="form-control" />
         <span asp-validation-for="Stock" class="text-danger"></span>
     </div>
-    <div class="col-md-4 mb-3">
+    <div class="col-6 col-sm-4">
         <label asp-for="StockMinimo" class="form-label"></label>
-        <input asp-for="StockMinimo" class="form-control" />
+        <input asp-for="StockMinimo" type="number" class="form-control" />
+        <span asp-validation-for="StockMinimo" class="text-danger"></span>
     </div>
-</div>
-<div class="row">
-    <div class="col-md-6 mb-3">
+
+    <div class="col-12 col-md-6">
         <label asp-for="AutorId" class="form-label"></label>
-        <select asp-for="AutorId" asp-items="(SelectList)ViewBag.Autores" class="form-select"></select>
+        <select asp-for="AutorId" asp-items="(SelectList)ViewBag.Autores" class="form-select">
+            <option value="0">-- Seleccione un autor --</option>
+        </select>
+        <span asp-validation-for="AutorId" class="text-danger"></span>
     </div>
-    <div class="col-md-6 mb-3">
+    <div class="col-12 col-md-6">
         <label asp-for="CategoriaId" class="form-label"></label>
-        <select asp-for="CategoriaId" asp-items="(SelectList)ViewBag.Categorias" class="form-select"></select>
+        <select asp-for="CategoriaId" asp-items="(SelectList)ViewBag.Categorias" class="form-select">
+            <option value="0">-- Seleccione una categoría --</option>
+        </select>
+        <span asp-validation-for="CategoriaId" class="text-danger"></span>
     </div>
 </div>
-<button type="submit" class="btn btn-primary">Guardar</button>
-<a class="btn btn-secondary" asp-action="Index">Cancelar</a>
+
+<div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+    <a class="btn btn-outline-secondary" asp-action="Index">Cancelar</a>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+</div>
