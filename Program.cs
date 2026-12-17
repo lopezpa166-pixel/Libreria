@@ -28,6 +28,8 @@ var app = builder.Build();
 // Middleware de rendimiento: PRIMERO, para medir todo el pipeline
 app.UseMiddleware<RequestTimingMiddleware>();
 
+app.UseStaticFiles();   // sirve wwwroot (site.css)
+
 app.UseRouting();
 
 // Sitemap dinámico para SEO

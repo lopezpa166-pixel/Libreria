@@ -1,4 +1,4 @@
-@model List<Libro>
+@model List<LibroListaViewModel>
 @{ ViewData["Title"] = "Libros"; }
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h2>Libros</h2>
@@ -16,12 +16,12 @@
         {
             <tr>
                 <td>@l.Titulo</td>
-                <td>@l.Autor?.Nombre</td>
-                <td>@l.Categoria?.Nombre</td>
+                <td>@l.Autor</td>
+                <td>@l.Categoria</td>
                 <td>@l.Precio.ToString("0.00")</td>
                 <td>
                     @l.Stock
-                    @if (l.Stock <= l.StockMinimo) { <span class="badge bg-danger">Stock bajo</span> }
+                    @if (l.StockBajo) { <span class="badge bg-danger">Stock bajo</span> }
                 </td>
                 <td class="text-end text-nowrap">
                     <a class="btn btn-sm btn-outline-info" asp-action="Details" asp-route-id="@l.Id">Detalle</a>

@@ -1,4 +1,4 @@
-@model Libro
+@model LibroFormViewModel
 <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
 <input type="hidden" asp-for="Id" />
 
@@ -35,14 +35,14 @@
 
     <div class="col-12 col-md-6">
         <label asp-for="AutorId" class="form-label"></label>
-        <select asp-for="AutorId" asp-items="(SelectList)ViewBag.Autores" class="form-select">
+        <select asp-for="AutorId" asp-items="Model.Autores" class="form-select">
             <option value="0">-- Seleccione un autor --</option>
         </select>
         <span asp-validation-for="AutorId" class="text-danger"></span>
     </div>
     <div class="col-12 col-md-6">
         <label asp-for="CategoriaId" class="form-label"></label>
-        <select asp-for="CategoriaId" asp-items="(SelectList)ViewBag.Categorias" class="form-select">
+        <select asp-for="CategoriaId" asp-items="Model.Categorias" class="form-select">
             <option value="0">-- Seleccione una categoría --</option>
         </select>
         <span asp-validation-for="CategoriaId" class="text-danger"></span>

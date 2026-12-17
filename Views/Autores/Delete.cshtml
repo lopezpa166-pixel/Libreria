@@ -1,4 +1,4 @@
-@model Autor
+@model AutorViewModel
 @{ ViewData["Title"] = "Eliminar"; }
 <h2>¿Eliminar "@Model.Nombre"?</h2>
 <form asp-action="Delete" asp-route-id="@Model.Id" method="post">

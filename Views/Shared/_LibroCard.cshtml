@@ -1,0 +1,16 @@
+@model LibroListaViewModel
+@* Partial View reutilizable: tarjeta de un libro *@
+<div class="card h-100 libro-card">
+    <div class="card-body">
+        <h5 class="card-title">@Model.Titulo</h5>
+        <p class="card-text text-muted">@Model.Autor</p>
+        <p class="precio">Bs. @Model.Precio.ToString("0.00")</p>
+        @if (Model.StockBajo)
+        {
+            <span class="badge bg-danger mb-2">Stock bajo</span>
+        }
+        <div>
+            <a class="btn btn-sm btn-outline-primary" asp-controller="Libros" asp-action="Details" asp-route-id="@Model.Id">Ver detalle</a>
+        </div>
+    </div>
+</div>

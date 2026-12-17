@@ -1,9 +1,10 @@
-@model Libro
+@model LibroDetalleViewModel
 @{ ViewData["Title"] = Model.Titulo; }
 <h2>@Model.Titulo</h2>
 <dl class="row">
-    <dt class="col-sm-3">Autor</dt><dd class="col-sm-9">@Model.Autor?.Nombre</dd>
-    <dt class="col-sm-3">Categoría</dt><dd class="col-sm-9">@Model.Categoria?.Nombre</dd>
+    <dt class="col-sm-3">Autor</dt><dd class="col-sm-9">@Model.Autor</dd>
+    <dt class="col-sm-3">Categoría</dt><dd class="col-sm-9">@Model.Categoria</dd>
+    <dt class="col-sm-3">Editorial</dt><dd class="col-sm-9">@Model.Editorial</dd>
     <dt class="col-sm-3">ISBN</dt><dd class="col-sm-9">@Model.Isbn</dd>
     <dt class="col-sm-3">Precio</dt><dd class="col-sm-9">Bs. @Model.Precio.ToString("0.00")</dd>
     <dt class="col-sm-3">Stock</dt><dd class="col-sm-9">@Model.Stock (mínimo @Model.StockMinimo)</dd>
