@@ -1,0 +1,54 @@
+/* Identidad visual del proyecto Librería */
+:root {
+    --marca: #1f3864;        /* azul institucional */
+    --marca-oscuro: #162a4b;
+    --acento: #e8b04b;       /* dorado */
+    --fondo: #f5f7fb;
+}
+
+body {
+    background-color: var(--fondo);
+    color: #212529;
+}
+
+h2 { color: var(--marca); font-weight: 600; }
+
+.barra-marca { background-color: var(--marca); }
+.barra-marca .nav-link { color: rgba(255, 255, 255, .8); }
+.barra-marca .nav-link:hover { color: var(--acento); }
+
+.marca-sello {
+    background-color: var(--acento);
+    color: var(--marca);
+    font-size: .65rem;
+    font-weight: 700;
+    padding: .15rem .4rem;
+    border-radius: .25rem;
+    vertical-align: middle;
+    letter-spacing: .05em;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--marca);
+    --bs-btn-border-color: var(--marca);
+    --bs-btn-hover-bg: var(--marca-oscuro);
+    --bs-btn-hover-border-color: var(--marca-oscuro);
+    --bs-btn-active-bg: var(--marca-oscuro);
+    --bs-btn-active-border-color: var(--marca-oscuro);
+}
+.btn-outline-primary {
+    --bs-btn-color: var(--marca);
+    --bs-btn-border-color: var(--marca);
+    --bs-btn-hover-bg: var(--marca);
+    --bs-btn-hover-border-color: var(--marca);
+    --bs-btn-active-bg: var(--marca);
+}
+
+.card-header { background-color: var(--marca); color: #fff; }
+
+.table thead th { border-bottom: 2px solid var(--acento); color: var(--marca); }
+
+.libro-card { border-top: 4px solid var(--acento); }
+.libro-card .precio { color: var(--marca); font-size: 1.25rem; font-weight: 700; }
+
+.pie-sitio { background-color: var(--marca); color: rgba(255, 255, 255, .85); border-top: 3px solid var(--acento); }

@@ -1,0 +1,11 @@
+@{ ViewData["Title"] = "Acceso denegado"; }
+
+<div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6 text-center">
+        <div class="alert alert-danger" role="alert">
+            <h2 class="h4">Acceso denegado</h2>
+            <p class="mb-0">Su rol no tiene permiso para realizar esta acción. Esta función es solo para el Administrador.</p>
+        </div>
+        <a class="btn btn-primary" asp-controller="Home" asp-action="Index">Volver al inicio</a>
+    </div>
+</div>

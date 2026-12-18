@@ -1,6 +1,7 @@
 using Libreria.Interfaces;
 using Libreria.Models;
 using Libreria.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
@@ -41,7 +42,7 @@ public class LibrosController : Controller
             ModelState.AddModelError(nameof(LibroFormViewModel.Isbn), "Ya existe un libro registrado con ese ISBN");
     }
 
-    [HttpGet]
+    [HttpGet, AllowAnonymous]   // catálogo visible para todos
     public async Task<IActionResult> Index(string? q)
     {
         ViewBag.Busqueda = q;
@@ -49,7 +50,7 @@ public class LibrosController : Controller
         return View(libros.Select(l => l.ToLista()).ToList());
     }
 
-    [HttpGet]
+    [HttpGet, AllowAnonymous]
     public async Task<IActionResult> Details(int? id)
     {
         if (id == null) return NotFound();
@@ -58,6 +59,7 @@ public class LibrosController : Controller
         return View(libro.ToDetalle());
     }
 
+    [Authorize(Roles = "Admin")]   // solo el Administrador
     [HttpGet]
     public async Task<IActionResult> Create()
     {
@@ -67,6 +69,7 @@ public class LibrosController : Controller
     }
 
     // El controlador recibe el ViewModel (no la entidad) y valida con ModelState
+    [Authorize(Roles = "Admin")]   // solo el Administrador
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(LibroFormViewModel vm)
     {
@@ -83,6 +86,7 @@ public class LibrosController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    [Authorize(Roles = "Admin")]   // solo el Administrador
     [HttpGet]
     public async Task<IActionResult> Edit(int? id)
     {
@@ -95,6 +99,7 @@ public class LibrosController : Controller
         return View(vm);
     }
 
+    [Authorize(Roles = "Admin")]   // solo el Administrador
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(int id, LibroFormViewModel vm)
     {
@@ -117,6 +122,7 @@ public class LibrosController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    [Authorize(Roles = "Admin")]   // solo el Administrador
     [HttpGet]
     public async Task<IActionResult> Delete(int? id)
     {
@@ -126,6 +132,7 @@ public class LibrosController : Controller
         return View(libro.ToDetalle());
     }
 
+    [Authorize(Roles = "Admin")]   // solo el Administrador
     [HttpPost, ActionName("Delete"), ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int id)
     {

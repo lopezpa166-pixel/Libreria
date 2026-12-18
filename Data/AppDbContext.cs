@@ -1,9 +1,12 @@
 using Libreria.Models;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace Libreria.Data;
 
-public class AppDbContext : DbContext
+// IdentityDbContext agrega las tablas de usuarios y roles (AspNetUsers, AspNetRoles, ...)
+public class AppDbContext : IdentityDbContext<IdentityUser>
 {
     public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
 
@@ -17,6 +20,8 @@ public class AppDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        base.OnModelCreating(modelBuilder);   // OBLIGATORIO: configura las tablas de Identity
+
         // Precisión financiera (ODS 8): 10 dígitos en total, 2 decimales
         modelBuilder.Entity<Libro>().Property(l => l.Precio).HasPrecision(10, 2);
         modelBuilder.Entity<Venta>().Property(v => v.Total).HasPrecision(12, 2);

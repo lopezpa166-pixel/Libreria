@@ -2,7 +2,10 @@
 @{ ViewData["Title"] = "Libros"; }
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h2>Libros</h2>
-    <a class="btn btn-primary" asp-action="Create">Nuevo libro</a>
+    @if (User.IsInRole("Admin"))
+    {
+        <a class="btn btn-primary" asp-action="Create">Nuevo libro</a>
+    }
 </div>
 <form method="get" class="d-flex mb-3">
     <input name="q" value="@ViewBag.Busqueda" class="form-control me-2" placeholder="Buscar por título..." />
@@ -25,8 +28,11 @@
                 </td>
                 <td class="text-end text-nowrap">
                     <a class="btn btn-sm btn-outline-info" asp-action="Details" asp-route-id="@l.Id">Detalle</a>
-                    <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@l.Id">Editar</a>
-                    <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@l.Id">Eliminar</a>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@l.Id">Editar</a>
+                        <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@l.Id">Eliminar</a>
+                    }
                 </td>
             </tr>
         }

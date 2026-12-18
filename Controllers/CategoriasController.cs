@@ -1,10 +1,12 @@
 using Libreria.Interfaces;
 using Libreria.Models;
 using Libreria.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Libreria.Controllers;
 
+[Authorize(Roles = "Admin")]   // todo el controlador es solo para el Administrador
 public class CategoriasController : Controller
 {
     private readonly IRepository<Categoria> _repo;
